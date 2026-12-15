@@ -19,7 +19,7 @@ body {
 a {color:var(--link); text-underline-offset:.21em}
 a:hover {color:var(--accent)}
 :focus-visible {outline:3px solid var(--accent); outline-offset:3px}
-h1,h2,h3,p {margin:0}
+h1,h2,p {margin:0}
 h1,h2 {line-height:1.2; text-wrap:balance}
 h1 {font-size:clamp(1.9rem,5vw,3.25rem); letter-spacing:-.035em}
 h2 {font-size:1.3rem; letter-spacing:-.02em}
@@ -28,7 +28,7 @@ p,li {color:var(--body)}
 .top nav,.brand,.menu,footer {display:flex; flex-wrap:wrap; align-items:center}
 .top nav {justify-content:space-between; min-height:78px; gap:12px; padding-block:16px}
 .brand {gap:12px; color:var(--ink); font-size:1.15rem; font-weight:740; letter-spacing:-.02em}
-.top a,.langs a,.docs a,.tile,.button {text-decoration:none}
+.top a,.langs a,.tile,.button {text-decoration:none}
 .menu {gap:8px clamp(14px,2.4vw,28px); font-size:.94rem; font-weight:580}
 .menu a {color:var(--muted); padding-block:5px}
 .menu a:hover,.menu a[aria-current] {color:var(--accent)}
@@ -37,11 +37,11 @@ main {padding-block:clamp(28px,5vw,64px) 46px}
 footer {padding:20px 0 36px; border-top:1px solid var(--line); color:var(--muted); font-size:.87rem; gap:10px 20px}
 footer span:first-child {margin-right:auto}
 .intro {margin-bottom:30px}
-.eyebrow,h3,.docs strong {display:block; color:var(--accent); font-size:.78rem; letter-spacing:.11em; text-transform:uppercase; font-weight:700}
+.eyebrow {display:block; color:var(--accent); font-size:.78rem; letter-spacing:.11em; text-transform:uppercase; font-weight:700}
 .eyebrow {margin-bottom:6px}
 .intro p {margin:12px 0 18px}
 .card,article {background:var(--panel); border:1px solid var(--line); border-radius:16px}
-.tiles {display:grid; gap:18px; grid-template-columns:repeat(3,1fr)}
+.tiles {display:grid; gap:18px; grid-template-columns:repeat(2,minmax(0,1fr))}
 .tile {display:flex; flex-direction:column; align-items:flex-start; padding:clamp(22px,2.4vw,30px); color:var(--ink)}
 .tile:hover {background:#142e48; border-color:#618eb3; color:var(--ink)}
 .tile svg {color:var(--accent); margin-bottom:21px}
@@ -59,7 +59,7 @@ article h2 {color:var(--accent); margin:0 0 10px}
 ul {padding-left:1.4rem}
 li {margin-block:.32rem}
 .notice,address {padding:14px 18px; background:#1a344e; border-left:3px solid var(--accent); border-radius:3px 10px 10px 3px}
-.privacy main,.credits main {padding-top:30px}
+.privacy main {padding-top:30px}
 .langs {display:flex; flex-wrap:wrap; gap:2px 6px; margin-bottom:22px}
 .langs a {font-size:.9rem; padding:4px 8px; border-radius:7px; color:var(--muted)}
 .privacy article {display:none; scroll-margin-top:13rem}
@@ -94,66 +94,28 @@ body:has(#sv:target) .langs a[href="#sv"],
 body:has(#nb:target) .langs a[href="#nb"],
 body:has(#da:target) .langs a[href="#da"],
 body:has(#en:target) .langs a[href="#en"] {color:var(--accent); background:#11383e}
-.credits h1 {font-size:clamp(1.7rem,4vw,2.1rem); margin-bottom:24px}
-.reader {display:grid; grid-template-columns:238px minmax(0,1fr); gap:28px}
-.reader select {display:none}
-.docs {position:sticky; top:15px; align-self:start; max-height:calc(100vh - 30px); padding:0 12px 20px 0; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#406789 #14283e}
-.docs a {display:block; font-size:.94rem; background:#13273d; border:1px solid #243f5a; border-radius:8px; margin:5px 0; padding:8px 13px; color:var(--body)}
-.docs a:hover,.docs a[aria-current] {background:#193e58; color:var(--link); border-color:#60aff7}
-.docs a:focus-visible {outline-offset:-3px}
-.docs strong {margin:20px 0 10px}
-.docs strong:first-child {margin-top:0}
-.sheets section {scroll-margin-top:25px; margin-bottom:30px}
-.sheets section:focus {outline:none}
-.sheets h2 {display:flex; align-items:center; justify-content:space-between; color:var(--link); font-size:1.45rem; margin-bottom:14px; gap:12px}
-.sheets h2 span {font-size:.82rem; color:var(--muted); letter-spacing:.06em; flex-shrink:0}
-.sheets h3 {margin:26px 0 12px}
-pre,.sheets .card {padding:17px 21px; margin:10px 0; border-radius:11px}
-pre {background:var(--panel); border:1px solid var(--line); font:14px/1.65 ui-monospace,monospace; white-space:pre-wrap; overflow-wrap:anywhere}
-p+p {margin-top:6px}
-.links {margin-top:9px; display:flex; flex-wrap:wrap; gap:6px}
-.card .links a,.sheets p a {background:#1b3853; padding:5px 9px; display:inline-block; max-width:100%; font-size:.87rem; border-radius:6px; text-decoration:none}
-.sheets a:hover {text-decoration:underline}
 @media(max-width:800px) {
   .tiles {grid-template-columns:1fr; gap:14px}
   .tile {display:grid; grid-template-columns:27px 1fr; gap:10px 14px; align-items:center}
   .tile svg {margin:0; width:26px}
   .tile p,.tile strong {grid-column:2; margin:0}
-  .reader {display:block}
-  .ready .docs {display:none}
-  .docs {position:static; max-height:240px; margin-bottom:22px}
-  .ready select {display:block; width:100%; margin-bottom:20px; background:#152e47; color:var(--ink); border-radius:9px; border:1px solid #477291; padding:12px; font-size:16px}
 }
 @media(max-width:640px) {
   .top nav {flex-direction:column; align-items:flex-start}
-  .menu {font-size:clamp(.75rem,3.55vw,.9rem); gap:4px 12px; justify-content:space-between; width:100%}
+  .menu {font-size:.94rem; gap:4px 24px}
   .brand svg {width:32px; height:32px}
-  .privacy main,.credits main {padding-top:19px}
+  .privacy main {padding-top:19px}
   .langs {gap:3px}
   .langs a {font-size:.84rem; padding:4px 6px}
   .button {font-size:.89rem; padding-inline:12px}
-  .tile,.sheets .card,pre {padding:16px}
+  .tile {padding:16px}
   .tile p,.tile strong {grid-column:1/-1}
   .contact a {margin-left:0}
   address {padding:12px; font-size:.9rem}
   address a {font-size:.86rem}
-  .sheets h2 {font-size:1.27rem}
-  .sheets h3 {letter-spacing:.065em}
 }
 @media print {
-  .top,.langs,.docs,.reader select,.reader.ready select,footer {display:none}
-  .reader,.sheets section[hidden] {display:block}
-  .sheets section {break-before:page}
-  .sheets section:first-child {break-before:auto}
-  body,main,article,address,pre,.card,.card .links a {color:black; background:white; padding:0; border:none}
+  .top,.langs,footer {display:none}
+  body,main,article,address,.card {color:black; background:white; padding:0; border:none}
   main * {color:black!important}
-  .sheets a[href]:after {content:" (" attr(href) ")"; font-size:11px}
-  .sheets .card {break-inside:avoid}
-}
-.reader select {
-  -webkit-appearance:none; appearance:none; padding-right:38px;
-  background-color:#142f48;
-  background-image:linear-gradient(45deg,transparent 50%,#7ae4cb 50%),linear-gradient(135deg,#7ae4cb 50%,transparent 50%);
-  background-position:calc(100% - 21px) center,calc(100% - 15px) center;
-  background-size:6px 6px; background-repeat:no-repeat;
 }
